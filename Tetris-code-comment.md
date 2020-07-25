@@ -105,12 +105,20 @@ It is not about the bits in each value.
 
 Look at this table:
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| 0  | 1 | 2 | 3  |
-| 4  | 5 | 6 | 7  |
-| 8  | 9 | 10 | 11  |
-| 12 | 13 | 14 | 15  |
+<table>
+    <tr>
+      <td>0</td><td>1</td><td>2</td><td>3</td>
+    </tr>
+    <tr>
+      <td>4</td><td>5</td><td>6</td><td>7</td>
+    </tr>
+    <tr>
+      <td>8</td><td>9</td><td>10</td><td>11</td>
+    </tr>
+    <tr>
+      <td>12</td><td>13</td><td>14</td><td>15</td>
+    </tr>
+</table>
 
 </details>
 
@@ -121,12 +129,20 @@ Okay, here is the solution. Let's take this piece (the next to last) :     1 4 5
 
 Take each value and locate it in the grid from the previous hint.
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| &#8195;  | &#x25A0; | &#8195; | &#8195;  |
-| &#x25A0;  | &#x25A0; | &#x25A0; |   |
-|  &#8195; |&#8195;  | &#8195; | &#8195;  |
-| &#8195; |&#8195;  | &#8195; |  &#8195; |
+<table>
+    <tr>
+      <td>&#8195;</td><td>&#x25A0;</td>&#8195;<td></td><td>&#8195;</td>
+    </tr>
+    <tr>
+      <td>&#x25A0;</td><td>&#x25A0;</td><td>&#x25A0;</td><td></td>
+    </tr>
+    <tr>
+      <td>&#8195;</td><td>&#8195;</td><td>&#8195;</td><td>&#8195;</td>
+    </tr>
+    <tr>
+      <td>&#8195;</td><td>&#8195;</td><td>&#8195;</td><td>&#8195;</td>
+    </tr>
+</table>
 
 This is how each piece is encoded!
 

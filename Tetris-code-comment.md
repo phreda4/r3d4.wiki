@@ -116,7 +116,7 @@ Okay, here is the solution. Let's take this piece:     1 4 5 6
 |  &#8195; |&#8195;  | &#8195; | &#8195;  |
 | &#8195; |&#8195;  | &#8195; |  &#8195; |
 
-This is the way each piece is encoded!
+This is how each piece is encoded!
 
 </details>
 

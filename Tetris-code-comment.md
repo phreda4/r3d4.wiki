@@ -194,7 +194,7 @@ Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 | &#8195; |&#8195; | &#8195; | &#8195; |
 | &#8195; |&#8195; | &#8195; | &#8195; |
 
-There is an issue with one of the pieces. Can you find it? then make a pull request :)
+In the context of the game, there is an issue with one of the pieces. Can you find it? Then make a pull request :)
 
 </details>
 

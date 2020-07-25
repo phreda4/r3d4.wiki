@@ -223,7 +223,6 @@ The center of rotation is position 5 in the grid. Rotation is counter-clockwise.
 
 To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
 
-
 <table>
     <tr>
       <td>0 :arrow_right: 8</td><td>1 :arrow_right: 4</td><td>2 :arrow_right: 0</td><td>3 :arrow_right: 0</td>
@@ -241,7 +240,6 @@ To know how a block from a piece is rotated, take its value and look up in rota>
 
 Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 
-
 <table>
     <tr>
       <td>&#8195;</td><td>&#8195;</td><td>&#x25A0;</td><td>&#8195;</td>
@@ -257,9 +255,9 @@ Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
     </tr>
 </table>
 
-:interrobang: In the context of the game, there is an issue with one of the pieces. Can you find it? Then make a pull request :)
-
 </details>
+
+:interrobang: In the context of the game, there is an issue with one of the pieces. Can you find it? Then make a pull request :)
 
 ***
 

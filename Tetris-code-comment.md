@@ -103,7 +103,7 @@ It is not about the bits in each value.
 <details>
   <summary>Spoiler warning: hint 2</summary>
 
-Another hint, look at this table:
+Look at this table:
 
 | col1 | col2 | col3 | col3 |
 | --- |:---:| ---:| ---:|
@@ -117,7 +117,7 @@ Another hint, look at this table:
 <details>
   <summary>Spoiler warning: solution</summary>
 
-Okay, here is the solution. Let's take this piece:     1 4 5 6
+Okay, here is the solution. Let's take this piece (the next to last) :     1 4 5 6
 
 | col1 | col2 | col3 | col3 |
 | --- |:---:| ---:| ---:|

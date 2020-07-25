@@ -117,7 +117,9 @@ Look at this table:
 <details>
   <summary>Spoiler warning: solution</summary>
 
-Okay, here is the solution. Let's take this piece (the next to last) :     1 4 5 6
+Okay, here is the solution. Let's take this piece (the next to last) :     1 4 5 6.
+
+Take each value and locate it in the grid from the previous hint.
 
 | col1 | col2 | col3 | col3 |
 | --- |:---:| ---:| ---:|

@@ -22,7 +22,7 @@ Lines that begin with the vertical bar | prefix are comments.
 
 They are ignored by the interpreter/compiler UNLESS they are formatted in a special way. There are no such special comments in this source file, you can find some in main.r3 at the root of the distribution, look for lines that start with |WIN|, |LIN|..
 
-See that typo in the first comment? You can make a pull request :)
+:interrobang: See that typo ? You can make a pull request :)
 
 ***
 
@@ -131,10 +131,10 @@ Take each value and locate it in the grid from the previous hint.
 
 <table>
     <tr>
-      <td>&#8195;</td><td>&#x25A0;</td>&#8195;<td></td><td>&#8195;</td>
+      <td>&#8195;</td><td>&#x25A0;</td><td>&#8195;</td><td>&#8195;</td>
     </tr>
     <tr>
-      <td>&#x25A0;</td><td>&#x25A0;</td><td>&#x25A0;</td><td></td>
+      <td>&#x25A0;</td><td>&#x25A0;</td><td>&#x25A0;</td><td>&#8195;</td>
     </tr>
     <tr>
       <td>&#8195;</td><td>&#8195;</td><td>&#8195;</td><td>&#8195;</td>
@@ -178,21 +178,37 @@ It looks like rota> defines a 4 by 4 grid..
 
 Let's take the numbered grid we showed earlier:
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| 0  | 1 | 2 | 3  |
-| 4  | 5 | 6 | 7  |
-| 8  | 9 | 10 | 11  |
-| 12 | 13 | 14 | 15  |
+<table>
+    <tr>
+      <td>0</td><td>1</td><td>2</td><td>3</td>
+    </tr>
+    <tr>
+      <td>4</td><td>5</td><td>6</td><td>7</td>
+    </tr>
+    <tr>
+      <td>8</td><td>9</td><td>10</td><td>11</td>
+    </tr>
+    <tr>
+      <td>12</td><td>13</td><td>14</td><td>15</td>
+    </tr>
+</table>
 
 Now let's put the numbers in rota> in a similar grid:
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| 8  |  4 |  0 |  0  |
-| 9  |  5 |  1 |  13  |
-| 10  |  6 | 2 | 0  |
-| 0 | 7 | 0 | 0  |
+<table>
+    <tr>
+      <td>8</td><td>4</td><td>0</td><td>0</td>
+    </tr>
+    <tr>
+      <td>9</td><td>5</td><td>1</td><td>13</td>
+    </tr>
+    <tr>
+      <td>10</td><td>6</td><td>2</td><td>0</td>
+    </tr>
+    <tr>
+      <td>0</td><td>7</td><td>0</td><td>0</td>
+    </tr>
+</table>
 
 </details>
 
@@ -207,23 +223,41 @@ The center of rotation is position 5 in the grid. Rotation is counter-clockwise.
 
 To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| 0 :arrow_right: 8  | 1 :arrow_right: 4 | 2 :arrow_right: 0 | 3 :arrow_right: 0  |
-| 4 :arrow_right: 9  | 5 :arrow_right: 5 | 6 :arrow_right: 1 | 7 :arrow_right: 13  |
-| 8 :arrow_right: 10  | 9 :arrow_right: 6 | 10 :arrow_right: 2 | 11 :arrow_right: 0  |
-| 12 :arrow_right: 0 | 13 :arrow_right: 7 | 14 :arrow_right: 0 | 15 :arrow_right: 0  |
+
+<table>
+    <tr>
+      <td>0 :arrow_right: 8</td><td>1 :arrow_right: 4</td><td>2 :arrow_right: 0</td><td>3 :arrow_right: 0</td>
+    </tr>
+    <tr>
+      <td>4 :arrow_right: 9</td><td>5 :arrow_right: 5</td><td>6 :arrow_right: 1</td><td>7 :arrow_right: 13</td>
+    </tr>
+    <tr>
+      <td>8 :arrow_right: 10</td><td>9 :arrow_right: 6</td><td>10 :arrow_right: 2</td><td>11 :arrow_right: 0</td>
+    </tr>
+    <tr>
+      <td>12 :arrow_right: 0</td><td>13 :arrow_right: 7</td><td>14 :arrow_right: 0</td><td>15 :arrow_right: 0</td>
+    </tr>
+</table>
 
 Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 
-|  |  |  |  |
-| --- |:---:| ---:| ---:|
-| &#8195; |&#8195; |&#x25A0; |&#8195; |
-| &#x25A0; | &#x25A0; | &#x25A0; |&#8195; |
-| &#8195; |&#8195; | &#8195; | &#8195; |
-| &#8195; |&#8195; | &#8195; | &#8195; |
 
-In the context of the game, there is an issue with one of the pieces. Can you find it? Then make a pull request :)
+<table>
+    <tr>
+      <td>&#8195;</td><td>&#8195;</td><td>&#x25A0;</td><td>&#8195;</td>
+    </tr>
+    <tr>
+      <td>&#x25A0;</td><td>&#x25A0;</td><td>&#x25A0;</td><td>&#8195;</td>
+    </tr>
+    <tr>
+      <td>&#8195;</td><td>&#8195;</td><td>&#8195;</td><td>&#8195;</td>
+    </tr>
+    <tr>
+      <td>&#8195;</td><td>&#8195;</td><td>&#8195;</td><td>&#8195;</td>
+    </tr>
+</table>
+
+:interrobang: In the context of the game, there is an issue with one of the pieces. Can you find it? Then make a pull request :)
 
 </details>
 

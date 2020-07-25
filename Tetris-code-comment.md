@@ -174,7 +174,7 @@ The 4 by 4 grid encodes a mapping for each block to its rotated position..
 
 <details>
   <summary>Spoiler warning: Solution</summary>
-The center of rotation is position 5 in the grid.
+The center of rotation is position 5 in the grid. Rotation is counter-clockwise.
 
 To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
 

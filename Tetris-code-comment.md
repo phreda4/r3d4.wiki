@@ -204,13 +204,38 @@ In the context of the game, there is an issue with one of the pieces. Can you fi
 	$100 $101 $102 $103
 	$200 $201 $202 $203
 	$300 $301 $302 $303
-
+```
+```
 #jugador 0 0 0 0
+```
+
+The current piece is encoded in the 4 values associated to jugador
+
+```
 #jugadors 0
 #jugadorc 0
+```
+
+jugadorc contains the color of the current piece, ie one of the values in colores defined above
+
+```
 #puntos 0
+```
+
+```
 #proxima 0
+```
+
+defines what piece will be played after the current one
+
+```
+
 #velocidad 300
+
+```
+defines the speed at which the current piece is falling
+
+```
 
 :tab2pant | n -- y x
     dup $ff and 4 << 50 +

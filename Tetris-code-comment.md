@@ -135,7 +135,7 @@ In the game, when you press the UP key, the piece that is in play rotates.
 
 So each piece has 4 orientations but above we encoded only one of them.
 
-We therefore need a way to calculate rotations.
+We therefore need a way to calculate piece rotations.
 
 :interrobang: Challenge: look at the values and try to reverse engineer how Pablo did it.
 
@@ -143,7 +143,7 @@ We therefore need a way to calculate rotations.
   <summary>Spoiler warning: hint 1</summary>
 
 Hint: it looks like rota> defines a 4 by 4 grid..
-<details>
+</details>
 
 
 ```

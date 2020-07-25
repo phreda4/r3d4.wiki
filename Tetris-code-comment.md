@@ -253,10 +253,7 @@ defines what piece will be played after the current one
 ***
 
 ```
-
 #velocidad 300
-
-***
 
 ```
 defines the speed at which the current piece is falling

@@ -121,7 +121,7 @@ Okay, here is the solution. Let's take this piece (the next to last) :     1 4 5
 
 Take each value and locate it in the grid from the previous hint.
 
-| col1 | col2 | col3 | col3 |
+|  |  |  |  |
 | --- |:---:| ---:| ---:|
 | &#8195;  | &#x25A0; | &#8195; | &#8195;  |
 | &#x25A0;  | &#x25A0; | &#x25A0; |   |
@@ -162,7 +162,7 @@ It looks like rota> defines a 4 by 4 grid..
 
 Let's take the numbered grid we showed earlier:
 
-| col1 | col2 | col3 | col3 |
+|  |  |  |  |
 | --- |:---:| ---:| ---:|
 | 0  | 1 | 2 | 3  |
 | 4  | 5 | 6 | 7  |
@@ -171,7 +171,7 @@ Let's take the numbered grid we showed earlier:
 
 Now let's put the numbers in rota> in a similar grid:
 
-| col1 | col2 | col3 | col3 |
+|  |  |  |  |
 | --- |:---:| ---:| ---:|
 | 8  |  4 |  0 |  0  |
 | 9  |  5 |  1 |  13  |
@@ -191,7 +191,7 @@ The center of rotation is position 5 in the grid. Rotation is counter-clockwise.
 
 To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
 
-| col1 | col2 | col3 | col3 |
+|  |  |  |  |
 | --- |:---:| ---:| ---:|
 | 0 :arrow_right: 8  | 1 :arrow_right: 4 | 2 :arrow_right: 0 | 3 :arrow_right: 0  |
 | 4 :arrow_right: 9  | 5 :arrow_right: 5 | 6 :arrow_right: 1 | 7 :arrow_right: 13  |
@@ -200,7 +200,7 @@ To know how a block from a piece is rotated, take its value and look up in rota>
 
 Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 
-| col1 | col2 | col3 | col3 |
+|  |  |  |  |
 | --- |:---:| ---:| ---:|
 | &#8195; |&#8195; |&#x25A0; |&#8195; |
 | &#x25A0; | &#x25A0; | &#x25A0; |&#8195; |

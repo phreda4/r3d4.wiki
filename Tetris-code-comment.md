@@ -146,11 +146,6 @@ It looks like rota> defines a 4 by 4 grid..
 
 <details>
   <summary>Spoiler warning: hint 2</summary>
-The 4 by 4 grid encodes a mapping for each block to its rotated position..
-</details>
-
-<details>
-  <summary>Spoiler warning: hint 3</summary>
 
 Let's take the numbered grid we showed earlier:
 
@@ -170,6 +165,11 @@ Now let's put the numbers in rota> in a similar grid:
 | 10  |  6 | 2 | 0  |
 | 0 | 7 | 0 | 0  |
 
+</details>
+
+<details>
+  <summary>Spoiler warning: hint 3</summary>
+The 4 by 4 grid encodes a mapping for each block to its rotated position..
 </details>
 
 <details>

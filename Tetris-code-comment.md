@@ -104,6 +104,9 @@ Another hint, look at this table:
 
 </details>
 
+<details>
+  <summary>Spoiler warning: solution</summary>
+
 Okay, here is the solution. Let's take this piece:     1 4 5 6
 
 | col1 | col2 | col3 | col3 |
@@ -114,6 +117,9 @@ Okay, here is the solution. Let's take this piece:     1 4 5 6
 | &#8195; |&#8195;  | &#8195; |  &#8195; |
 
 This is the way each piece is encoded!
+
+</details>
+
 
 ```
 #rota>

@@ -31,9 +31,11 @@ Here, another prefix is introduced: the ^ character.
 
 It lets you import words that are defined in other files.
 
-For example, in gui.r3 the word whin is defined with two dots :: instead of a single :.
+For example, in gui.r3 the word whin is defined with two colons :: instead of a single one.
 
 This means that when gui.r3 is imported in another r3 file, the whin word is made available.
+
+The enables the creation of modules that comprise words for specific aspects: gui, math, dated, etc..
 
 The gui module contains graphical user interface related functionality.
 
@@ -46,7 +48,7 @@ The rand module contain random numbers related functionality.
 #tablero * 800 | 10 * 20 * 4
 ```
 
-Here is another new prefix: the # character defines variables.
+New prefix: the # character defines variables.
 
 For tetris we need to keep track of what has been drawn where.
 
@@ -83,7 +85,7 @@ The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   1
 
 Challenge: how is each piece encoded? It is very nice and compact.
 
-Hint: it is not binary encoded.
+Hint: it is not about the bits in each value.
 
 Another hint, look at this table:
 
@@ -103,7 +105,7 @@ Okay, here is the solution. Let's take this piece:     1 4 5 6
 |  &#8195; |&#8195;  | &#8195; | &#8195;  |
 | &#8195; |&#8195;  | &#8195; |  &#8195; |
 
-This is the way each piece is encoded.
+This is the way each piece is encoded!
 
 ```
 #rota>
@@ -114,6 +116,16 @@ This is the way each piece is encoded.
 ```
 
 Now for the rotation!
+
+In the game, when you press the UP key, the piece that is in play rotates.
+
+So each piece has 4 orientations but above we encoded only one of them.
+
+We therefore need a way to calculate rotations.
+
+Challenge: look at the values and try to reverse engineer how Pablo did it.
+
+Hint: it looks like rota> defines a 4 by 4 grid..
 
 
 

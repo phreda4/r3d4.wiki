@@ -149,6 +149,53 @@ It looks like rota> defines a 4 by 4 grid..
 The 4 by 4 grid encodes a mapping for each block to its rotated position..
 </details>
 
+<details>
+  <summary>Spoiler warning: hint 3</summary>
+
+Let's take the numbered grid we showed earlier:
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| 0  | 1 | 2 | 3  |
+| 4  | 5 | 6 | 7  |
+| 8  | 9 | 10 | 11  |
+| 12 | 13 | 14 | 15  |
+
+Now let's put the numbers in rota> in a similar grid:
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| 8  |  4 |  0 |  0  |
+| 9  |  5 |  1 |  13  |
+| 10  |  6 | 2 | 0  |
+| 0 | 7 | 0 | 0  |
+
+</details>
+
+<details>
+  <summary>Spoiler warning: Solution</summary>
+To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| 0 :arrow_right: 8  | 1 :arrow_right: 4 | 2 :arrow_right: 0 | 3 :arrow_right: 0  |
+| 4 :arrow_right: 9  | 5 :arrow_right: 5 | 6 :arrow_right: 1 | 7 :arrow_right: 13  |
+| 8 :arrow_right: 10  | 9 :arrow_right: 6 | 10 :arrow_right: 2 | 11 :arrow_right: 0  |
+| 12 :arrow_right: 0 | 13 :arrow_right: 7 | 14 :arrow_right: 0 | 15 :arrow_right: 0  |
+
+Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| &#8195; |&#8195; |&#x25A0; |&#8195; |
+| &#x25A0; | &#x25A0; | &#x25A0; |&#8195; |
+| &#8195; |&#8195; | &#8195; | &#8195; |
+| &#8195; |&#8195; | &#8195; | &#8195; |
+
+There is an issue with one of the pieces. Can you find it? then make a pull request :)
+
+</details>
+
 ```
 #suma
 	$000 $001 $002 $003

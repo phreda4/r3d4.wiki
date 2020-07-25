@@ -85,7 +85,13 @@ The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   1
 
 Challenge: how is each piece encoded? It is very nice and compact.
 
-Hint: it is not about the bits in each value.
+<details>
+  <summary>Spoiler warning: hint 1</summary>
+ Hint: it is not about the bits in each value.
+</details>
+
+<details>
+  <summary>Spoiler warning: hint 2</summary>
 
 Another hint, look at this table:
 
@@ -95,6 +101,8 @@ Another hint, look at this table:
 | 4  | 5 | 6 | 7  |
 | 8  | 9 | 10 | 11  |
 | 12 | 13 | 14 | 15  |
+
+</details>
 
 Okay, here is the solution. Let's take this piece:     1 4 5 6
 

@@ -83,7 +83,7 @@ tetris is played with specific shapes. They all comprise 4 blocks (tetraminoes).
 
 The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   13.
 
-Challenge: how is each piece encoded? It is very nice and compact.
+:interrobang: Challenge: how is each piece encoded? It is very nice and compact.
 
 <details>
   <summary>Spoiler warning: hint 1</summary>
@@ -137,10 +137,13 @@ So each piece has 4 orientations but above we encoded only one of them.
 
 We therefore need a way to calculate rotations.
 
-Challenge: look at the values and try to reverse engineer how Pablo did it.
+:interrobang: Challenge: look at the values and try to reverse engineer how Pablo did it.
+
+<details>
+  <summary>Spoiler warning: hint 1</summary>
 
 Hint: it looks like rota> defines a 4 by 4 grid..
-
+<details>
 
 
 ```

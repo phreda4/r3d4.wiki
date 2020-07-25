@@ -336,7 +336,6 @@ Hint: it looks like rota> defines a 4 by 4 grid..
 : inicio ;
 ```
 
-The single colon followed by a space has a special meaning: it is the 'boot' location. This is where the execution of the program stars.
+The single colon followed by a space has a special meaning: it is the 'boot' location. This is where the execution of the program starts.
 
 When you run this program, this word is located and 'inicio' is the first word that is executed.
-

@@ -24,6 +24,8 @@ They are ignored by the interpreter/compiler UNLESS they are formatted in a spec
 
 See that typo in the first comment? You can make a pull request :)
 
+***
+
 ```
 ^r3/lib/gui.r3
 ```
@@ -39,10 +41,14 @@ The enables the creation of modules that comprise words for specific aspects: gu
 
 The gui module contains graphical user interface related functionality.
 
+***
+
 ```
 ^r3/lib/rand.r3
 ```
 The rand module contain random numbers related functionality.
+
+***
 
 ```
 #tablero * 800 | 10 * 20 * 4
@@ -56,6 +62,8 @@ This variable contains space for a 2d array of 10 * 20 which is the dimension of
 
 It is an array of 800 bytes.
 
+***
+
 ```
 #colores 0 $ffff $ff $ff8040 $ffff00 $ff00 $ff0000 $800080
 ```
@@ -67,6 +75,8 @@ colores is another variable that contains a list of colors encoded in RGB hex fo
 $ff is blue
 
 etc..
+
+***
 
 ```
 #figuras
@@ -120,6 +130,7 @@ This is how each piece is encoded!
 
 </details>
 
+***
 
 ```
 #rota>
@@ -198,6 +209,8 @@ In the context of the game, there is an issue with one of the pieces. Can you fi
 
 </details>
 
+***
+
 ```
 #suma
 	$000 $001 $002 $003
@@ -205,11 +218,16 @@ In the context of the game, there is an issue with one of the pieces. Can you fi
 	$200 $201 $202 $203
 	$300 $301 $302 $303
 ```
+
+***
+
 ```
 #jugador 0 0 0 0
 ```
 
-The current piece is encoded in the 4 values associated to jugador
+The current piece is encoded in the 4 values associated to jugador, each piece comprises 4 values as explained earlier.
+
+***
 
 ```
 #jugadors 0
@@ -218,9 +236,13 @@ The current piece is encoded in the 4 values associated to jugador
 
 jugadorc contains the color of the current piece, ie one of the values in colores defined above
 
+***
+
 ```
 #puntos 0
 ```
+
+***
 
 ```
 #proxima 0
@@ -228,12 +250,18 @@ jugadorc contains the color of the current piece, ie one of the values in colore
 
 defines what piece will be played after the current one
 
+***
+
 ```
 
 #velocidad 300
 
+***
+
 ```
 defines the speed at which the current piece is falling
+
+***
 
 ```
 

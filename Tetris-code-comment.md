@@ -150,7 +150,7 @@ So each piece has 4 orientations but above we encoded only one of them.
 
 We therefore need a way to calculate piece rotations.
 
-:interrobang: Challenge: look at the values and try to reverse engineer how Pablo did it.
+:interrobang: Challenge: look at the rota> values and try to reverse engineer how Pablo did it.
 
 <details>
   <summary>Spoiler warning: hint 1</summary>

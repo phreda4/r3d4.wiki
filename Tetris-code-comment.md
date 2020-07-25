@@ -1,5 +1,16 @@
-This is an exploration of the tetris.r3 code which Pablo wrote.
+# Introduction
+
+This is an exploration of the tetris.r3 code Pablo wrote.
+
+Full path in the repository: https://github.com/phreda4/r3d4/blob/master/r3/games/tetris.r3
+
 The version below was captured on 25JUL2020.
+
+I will write comments below each block of code.
+
+To the reader: I expect you have looked at the documentation a bit. Let us know where you are lost in the below text so that we can improve it. Thanks!
+
+# Comments
 
 ```
 | teris r3
@@ -7,14 +18,55 @@ The version below was captured on 25JUL2020.
 |-------------------
 ```
 
+Lines that begin with the vertical bar | prefix are comments.
+
+They are ignored by the interpreter/compiler UNLESS they are formatted in a special way. There are no such special comments in this source file, you can find some in main.r3 at the root of the distribution, look for lines that start with |WIN|, |LIN|..
+
+See that typo in the first comment? You can make a pull request :)
+
 ```
 ^r3/lib/gui.r3
+```
+Here, another prefix is introduced: the ^ character.
+
+It lets you import words that are defined in other files.
+
+For example, in gui.r3 the word whin is defined with two dots :: instead of a single :.
+
+This means that when gui.r3 is imported in another r3 file, the whin word is made available.
+
+The gui module contains graphical user interface related functionality.
+
+```
 ^r3/lib/rand.r3
+```
+The rand module contain random numbers related functionality.
 
+```
 #tablero * 800 | 10 * 20 * 4
+```
 
+Here is another new prefix: the # character defines variables.
+
+For tetris we need to keep track of what has been drawn where.
+
+This variable contains space for a 2d array of 10 * 20 which is the dimension of the grid in which the game is played.
+
+It is an array of 800 bytes.
+
+```
 #colores 0 $ffff $ff $ff8040 $ffff00 $ff00 $ff0000 $800080
+```
 
+colores is another variable that contains a list of colors encoded in RGB hex format.
+
+0 is black
+
+$ff is blue
+
+etc..
+
+```
 #figuras
 	1 5 9 13
 	1 5 9 8
@@ -23,13 +75,49 @@ The version below was captured on 25JUL2020.
 	1 2 4 5
 	1 4 5 6
 	0 1 4 5
+```
 
+tetris is played with specific shapes. They all comprise 4 blocks (tetraminoes).
+
+The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   13.
+
+Challenge: how is each piece encoded? It is very nice and compact.
+
+Hint: it is not binary encoded.
+
+Another hint, look at this table:
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| 0  | 1 | 2 | 3  |
+| 4  | 5 | 6 | 7  |
+| 8  | 9 | 10 | 11  |
+| 12 | 13 | 14 | 15  |
+
+Okay, here is the solution. Let's take this piece:     1 4 5 6
+
+| col1 | col2 | col3 | col3 |
+| --- |:---:| ---:| ---:|
+| &#8195;  | &#x25A0; | &#8195; | &#8195;  |
+| &#x25A0;  | &#x25A0; | &#x25A0; |   |
+|  &#8195; |&#8195;  | &#8195; | &#8195;  |
+| &#8195; |&#8195;  | &#8195; |  &#8195; |
+
+This is the way each piece is encoded.
+
+```
 #rota>
 	8 4 0 0
 	9 5 1 13
 	10 6 2 0
 	0 7 0 0
+```
 
+Now for the rotation!
+
+
+
+```
 #suma
 	$000 $001 $002 $003
 	$100 $101 $102 $103

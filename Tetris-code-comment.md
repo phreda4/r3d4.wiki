@@ -87,7 +87,7 @@ The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   1
 
 <details>
   <summary>Spoiler warning: hint 1</summary>
- Hint: it is not about the bits in each value.
+It is not about the bits in each value.
 </details>
 
 <details>
@@ -141,10 +141,13 @@ We therefore need a way to calculate piece rotations.
 
 <details>
   <summary>Spoiler warning: hint 1</summary>
-
-Hint: it looks like rota> defines a 4 by 4 grid..
+It looks like rota> defines a 4 by 4 grid..
 </details>
 
+<details>
+  <summary>Spoiler warning: hint 2</summary>
+The 4 by 4 grid encodes a mapping for each block to its rotated position..
+</details>
 
 ```
 #suma

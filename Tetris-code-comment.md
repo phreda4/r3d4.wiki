@@ -62,6 +62,13 @@ This variable contains space for a 2d array of 10 * 20 which is the dimension of
 
 It is an array of 800 bytes.
 
+:interrobang: Challenge: why is it not 200 bytes then?
+
+<details>
+  <summary>Spoiler warning: solution</summary>
+Each entry takes up 4 bytes to encode a color.
+</details>
+
 ***
 
 ```

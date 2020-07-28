@@ -321,6 +321,14 @@ defines the speed at which the current piece is falling
 	   dup $ff and 4 << 50 +
 	   swap 8 >> 4 << 100 +
 	   ;
+```
+
+Player coordinates are 'packed' which means that (x,y) are made to fit in a single number.
+
+This code consumes one packed value from the stack and produces two values on the stack one for x and one for y.
+
+
+```
 
 :draw_block | ( x y -- )
 	2dup op

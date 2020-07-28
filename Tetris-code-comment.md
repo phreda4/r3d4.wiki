@@ -317,143 +317,161 @@ defines the speed at which the current piece is falling
 ***
 
 ```
+:packed2xy | n -- x y
+	   dup $ff and 4 << 50 +
+	   swap 8 >> 4 << 100 +
+	   ;
 
-:tab2pant | n -- y x
-    dup $ff and 4 << 50 +
-	swap 8 >> 4 << 100 +
-	;
-
-:ficha | x y --
+:draw_block | ( x y -- )
 	2dup op
 	over 15 + over pline
 	over 15 + over 15 + pline
 	over over 15 + pline
 	pline poli ;
 
-:dibuja_ficha | y x -- y x
+:visit_block | ( y x -- y x )
 	a@+ 0? ( drop ; ) 'ink !
-	2dup or tab2pant ficha ;
+	2dup or packed2xy draw_block ;
 
-:dibuja_tablero
-	'tablero >a
+:draw_grid | ( --- )
+	'grid >a
 	0 ( $1400 <?
 		1 ( 11 <?
-			dibuja_ficha
+			visit_block
 			1 + ) drop
 		$100 + ) drop ;
 
-:r>j
-	dup @ 2 << 'rota> + @ swap ;
+:rotate_block | ( adr -- v adr  )
+	dup @ 2 << 'rotate> + @ swap ;
 
-:rota>_ficha
-	'jugador r>j !+ r>j !+ r>j !+ r>j ! ;
+:rotate_piece | ( --- )
+	'player
+	rotate_block !+
+	rotate_block !+
+	rotate_block !+
+	rotate_block ! ;
 
-:j2t
-	2 << 'suma + @ jugadors + ;
+:inmask | ( v1 -- v2)
+	2 << 'mask + @ ;
 
-:j2f
-	j2t
-	tab2pant
-	ficha ;
+:translate_block | ( v -- )
+	inmask playeryx + ;
 
-:dibuja_jugador
-	jugadorc 'ink !
-	'jugador @+ j2f @+ j2f @+ j2f @ j2f ;
+:draw_player_block | ( v -- )
+		   translate_block packed2xy draw_block ;
 
-:dpf
-	2 << 'suma + @ 15 + tab2pant ficha ;
+:draw_player | ( --- )
+	playercolor 'ink !
+	'player
+	@+ draw_player_block
+	@+ draw_player_block
+	@+ draw_player_block
+	@ draw_player_block ;
 
-:dibuja_prox
-	proxima dup 2 << 'colores + @ 'ink !
-	1 - 4 << 'figuras +
-	@+ dpf @+ dpf @+ dpf @ dpf ;
+:nthcolor | ( n -- color )
+	  2 << 'colors + @ ;
+
+:draw_nextpiece_block | ( v -- )
+		      inmask 15 + packed2xy draw_block ;
+	  
+:draw_nextpiece
+	nextpiece dup nthcolor 'ink !
+	1 - 4 << 'pieces +
+	@+ draw_nextpiece_block
+	@+ draw_nextpiece_block
+	@+ draw_nextpiece_block
+	@ draw_nextpiece_block ;
 
 :rand1.7 | -- rand1..7
     ( rand dup 16 >> xor $7 and 0? drop ) ;
 
-:nueva_ficha
-	proxima
-	'jugador
-	over 1 - 4 << 'figuras +
+:new_piece
+	nextpiece
+	'player
+	over 1 - 4 << 'pieces +
 	4 move | dst src cnt
-	2 << 'colores + @ 'jugadorc !
-	5 'jugadors !
-	rand1.7 'proxima !
+	nthcolor 'playercolor !
+	5 'playeryx !
+	rand1.7 'nextpiece !
 	;
 
-:coord2f | coord -- realcoord
+:packed2gridptr | coord -- realcoord
 	dup $f and 1 - | x
 	swap 8 >> 10 * +
-	2 << 'tablero + ;
+	2 << 'grid + ;
 
-:check | pos -- 0/pos
+:block_collision? | pos -- 0/pos
 	$1400 >? ( drop 0 ; )
-	dup coord2f @ 1? ( 2drop 0 ; ) drop
+	dup packed2gridptr @ 1? ( 2drop 0 ; ) drop
 	$ff and
 	0? ( drop 0 ; )
 	10 >? ( drop 0 ; )
 	;
 
-:colision | suma -- sumareal ; 0 encontro colision
-	'jugador
-	@+ j2t pick2 + check 0? ( nip nip ; ) drop
-	@+ j2t pick2 + check 0? ( nip nip ; ) drop
-	@+ j2t pick2 + check 0? ( nip nip ; ) drop
-	@ j2t over + check 0? ( nip ; ) drop
+:piece_collision? | ( v -- v/0 )
+	'player
+	@+ translate_block pick2 + block_collision? 0? ( nip nip ; ) drop
+	@+ translate_block pick2 + block_collision? 0? ( nip nip ; ) drop
+	@+ translate_block pick2 + block_collision? 0? ( nip nip ; ) drop
+	@ translate_block over + block_collision? 0? ( nip ; ) drop
 	;
 
-:rcolision | -- 0/1
-	'jugador
-	@+ 2 << 'rota> + @ j2t check 0? ( nip ; ) drop
-	@+ 2 << 'rota> + @ j2t check 0? ( nip ; ) drop
-	@+ 2 << 'rota> + @ j2t check 0? ( nip ; ) drop
-	@ 2 << 'rota> + @ j2t check ;
-
-:j2tt
-	j2t coord2f jugadorc swap ! ;
+:piece_rcollision? | ( -- 0/x )
+	'player
+	@+ 2 << 'rotate> + @ translate_block block_collision? 0? ( nip ; ) drop
+	@+ 2 << 'rotate> + @ translate_block block_collision? 0? ( nip ; ) drop
+	@+ 2 << 'rotate> + @ translate_block block_collision? 0? ( nip ; ) drop
+	@ 2 << 'rotate> + @ translate_block block_collision? ;
 
 #combo
 #combop 0 40 100 300 1200
 
-:bajalinea |
-	'tablero dup 40 + swap a> pick2 - 2 >> move>
-	-1 'velocidad +!
+:removeline |
+	'grid dup 40 + swap a> pick2 - 2 >> move>
+	-1 'speed +!
 	4 'combo +! ;
 
-:testlinea
+:testline
 	'combop 'combo !
-	'tablero >a
+	'grid >a
 	0 ( $1400 <?
 		0 1 ( 11 <?
 			a@+ 1? ( rot 1 + rot rot ) drop
 			1 + ) drop
-		10 =? ( bajalinea ) drop
+		10 =? ( removeline ) drop
 		$100 + ) drop
-	combo @ 'puntos +!
+	combo @ 'points +!
 	;
 
-:fija
-	'jugador @+ j2tt @+ j2tt @+ j2tt @ j2tt
-	testlinea
-	nueva_ficha
+:write_block | ( v -- )
+	translate_block packed2gridptr playercolor swap ! ;
+
+:stopped
+	'player
+	@+ write_block
+	@+ write_block
+	@+ write_block
+	@ write_block
+	testline
+	new_piece
 	;
 
-:logica
-	$100 colision 0? ( drop fija ; )
-	'jugadors +!
+:logic
+	$100 piece_collision? 0? ( drop stopped ; )
+	'playeryx +!
 	;
 
-:mueve
-	colision 'jugadors +! ;
+:translate
+	piece_collision? 'playeryx +! ;
 
-:rotar
-	rcolision 0? ( drop ; ) drop
-	rota>_ficha ;
+:rotate
+	piece_rcollision? 0? ( drop ; ) drop
+	rotate_piece ;
 
 #ntime
 #dtime
 
-:juego
+:game | ( --- )
 	cls home
 	$ff00 'ink !
 	20 20 atxy "Tetris R3" print
@@ -463,37 +481,39 @@ defines the speed at which the current piece is falling
 	166 326 62 96 fillrect
 
 	$ffffff 'ink !
-	360 100 atxy puntos "%d" print
+	360 100 atxy points "%d" print
 
-	dibuja_tablero
-	dibuja_jugador
-	dibuja_prox
+	draw_grid
+	draw_player
+	draw_nextpiece
 
 	msec dup ntime - 'dtime +! 'ntime !
-	dtime velocidad >? ( dup velocidad - 'dtime !
-		logica
+	dtime speed >? ( dup speed - 'dtime !
+		logic
 		) drop
 
 	key
 	>esc< =? ( exit )
 	<dn> =? ( 250 'dtime +! )
-	<ri> =? ( 1 mueve )
-	<le> =? ( -1 mueve )
-	<up> =? ( rotar )
+	<ri> =? ( 1 translate )
+	<le> =? ( -1 translate )
+	<up> =? ( rotate )
 	drop ;
 
-:inicio
-	0 'puntos !
-	300 'velocidad !
+:start | ( --- )
+	0 'points !
+	300 'speed !
 	msec 'ntime ! 0 'dtime !
 	rerand
-	rand1.7 'proxima !
-	'juego onshow
+	rand1.7 'nextpiece !
+	'game onshow
 	;
 
-: inicio ;
+: start ;
+
+
 ```
 
 The single colon followed by a space has a special meaning: it is the 'boot' location. This is where the execution of the program starts.
 
-When you run this program, this word is located and 'inicio' is the first word that is executed.
+When you run this program, this word is located and 'start' is the first word that is executed as it is the word directly after 'boot'.

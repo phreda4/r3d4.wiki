@@ -323,6 +323,8 @@ defines the speed at which the current piece is falling
 	   ;
 ```
 
+The ':' prefix is used to define a new word. An action that once defined can be used just like DUP, SWAP, ..
+
 Player coordinates are 'packed' which means that (x,y) are made to fit in a single number.
 
 This code consumes one packed value from the stack and produces two values on the stack one for x and one for y.
@@ -486,7 +488,8 @@ This is a long-winded explanation, after some practice there is no need to proce
 
 Graphically, a packed value looks like this:   $YX where Y and X are 8 bit values.
 
-the top of the stack contains Y \* 16.
+The top of the stack contains Y \* 16.
+
 The value below the top of stack is X \* 16.
 
 The multiplication by 16 is used because each block in a piece is 16 \* 16 pixels.
@@ -514,6 +517,16 @@ This code draws a square on screen, its top left corner is at (x,y).
 :visit_block | ( y x -- y x )
 	a@+ 0? ( drop ; ) 'ink !
 	2dup or packed2xy draw_block ;
+
+```
+
+visit_block is a new word. It uses a conditional.
+
+
+
+***
+
+```
 
 :draw_grid | ( --- )
 	'grid >a

@@ -534,11 +534,15 @@ visit_block is a new word. It uses a conditional.
 			visit_block
 			1 + ) drop
 		$100 + ) drop ;
+```
 
+***
+```
 :rotate_block | ( adr -- v adr  )
 	dup @ 2 << 'rotate> + @ swap ;
 ```
 
+***
 ```
 :rotate_piece | ( --- )
 	'player
@@ -546,26 +550,28 @@ visit_block is a new word. It uses a conditional.
 	rotate_block !+
 	rotate_block !+
 	rotate_block ! ;
+```
 
+***
+```
 :inmask | ( v1 -- v2)
 	2 << 'mask + @ ;
 ```
 
-
+***
 ```
 :translate_block | ( v -- )
 	inmask playeryx + ;
 ```
 
 
-
+***
 ```
 :draw_player_block | ( v -- )
 		   translate_block packed2xy draw_block ;
 ```
 
-
-
+***
 ```
 :draw_player | ( --- )
 	playercolor 'ink !
@@ -588,16 +594,19 @@ The four values the compose the player piece are walked and each corresponding b
 
 adr becomes (adr+4) (value in adr)
 
+***
 ```
 :nthcolor | ( n -- color )
 	  2 << 'colors + @ ;
 ```
 
+***
 ```
 :draw_nextpiece_block | ( v -- )
 		      inmask 15 + packed2xy draw_block ;
 ```
 
+***
 ```  
 :draw_nextpiece
 	nextpiece dup nthcolor 'ink !
@@ -608,11 +617,13 @@ adr becomes (adr+4) (value in adr)
 	@ draw_nextpiece_block ;
 ```
 
+***
 ```
 :rand1.7 | -- rand1..7
     ( rand dup 16 >> xor $7 and 0? drop ) ;
 ```
 
+***
 ```
 :new_piece
 	nextpiece
@@ -625,6 +636,7 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :packed2gridptr | coord -- realcoord
 	dup $f and 1 - | x
@@ -632,6 +644,7 @@ adr becomes (adr+4) (value in adr)
 	2 << 'grid + ;
 ```
 
+***
 ```
 :block_collision? | pos -- 0/pos
 	$1400 >? ( drop 0 ; )
@@ -642,6 +655,7 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :piece_collision? | ( v -- v/0 )
 	'player
@@ -652,6 +666,7 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :piece_rcollision? | ( -- 0/x )
 	'player
@@ -661,14 +676,17 @@ adr becomes (adr+4) (value in adr)
 	@ 2 << 'rotate> + @ translate_block block_collision? ;
 ```
 
+***
 ```
 #combo
 ```
 
+***
 ```
 #combop 0 40 100 300 1200
 ```
 
+***
 ```
 :removeline |
 	'grid dup 40 + swap a> pick2 - 2 >> move>
@@ -676,6 +694,7 @@ adr becomes (adr+4) (value in adr)
 	4 'combo +! ;
 ```
 
+***
 ```
 :testline
 	'combop 'combo !
@@ -690,11 +709,13 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :write_block | ( v -- )
 	translate_block packed2gridptr playercolor swap ! ;
 ```
 
+***
 ```
 :stopped
 	'player
@@ -707,6 +728,7 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :logic
 	$100 piece_collision? 0? ( drop stopped ; )
@@ -714,22 +736,26 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+***
 ```
 :translate
 	piece_collision? 'playeryx +! ;
 ```
 
+***
 ```
 :rotate
 	piece_rcollision? 0? ( drop ; ) drop
 	rotate_piece ;
 ```
 
+***
 ```
 #ntime
 #dtime
 ```
 
+***
 ```
 :game | ( --- )
 	cls home
@@ -761,6 +787,7 @@ adr becomes (adr+4) (value in adr)
 	drop ;
 ```
 
+***
 ```
 :start | ( --- )
 	0 'points !

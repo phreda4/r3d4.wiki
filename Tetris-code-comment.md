@@ -1,28 +1,27 @@
 # Introduction
 
-This is an exploration of the tetris.r3 code Pablo wrote.
+This is an exploration of an english translation of the tetris.r3 code Pablo wrote.
 
-Full path in the repository: https://github.com/phreda4/r3d4/blob/master/r3/games/tetris.r3
+Full path in the repository: https://github.com/phreda4/r3d4/blob/master/r3/dev/tetris.en.r3
 
-The version below was captured on 25JUL2020.
+The translation was done on a version captured on 25JUL2020.
 
-I will write comments below each block of code.
+Comments are written after each block of code.
 
-To the reader: I expect you have looked at the documentation a bit. Let us know where you are lost in the below text so that we can improve it. Thanks!
+To the reader: we expect you have looked at the documentation a bit. Let us know where you are lost in the text below so that we can improve it. Thanks!
 
-# Comments
+# Comments on the code
 
 ```
-| teris r3
+| tetris r3
 | PHREDA 2020
 |-------------------
 ```
 
-Lines that begin with the vertical bar | prefix are comments.
+Lines that begin with the vertical bar character (or pipe character) prefix are comments.
 
 They are ignored by the interpreter/compiler UNLESS they are formatted in a special way. There are no such special comments in this source file, you can find some in main.r3 at the root of the distribution, look for lines that start with |WIN|, |LIN|..
 
-:interrobang: See that typo ? You can make a pull request :)
 
 ***
 
@@ -37,7 +36,7 @@ For example, in gui.r3 the word whin is defined with two colons :: instead of a 
 
 This means that when gui.r3 is imported in another r3 file, the whin word is made available.
 
-The enables the creation of modules that comprise words for specific aspects: gui, math, dated, etc..
+This enables the creation of modules that comprise words for specific aspects: gui, math, dated, etc..
 
 The gui module contains graphical user interface related functionality.
 
@@ -51,7 +50,7 @@ The rand module contain random numbers related functionality.
 ***
 
 ```
-#tablero * 800 | 10 * 20 * 4
+#grid * 800 | 10 * 20 * 4
 ```
 
 New prefix: the # character defines variables.
@@ -72,10 +71,10 @@ Each entry takes up 4 bytes to encode a color.
 ***
 
 ```
-#colores 0 $ffff $ff $ff8040 $ffff00 $ff00 $ff0000 $800080
+#colors 0 $ffff $ff $ff8040 $ffff00 $ff00 $ff0000 $800080
 ```
 
-colores is another variable that contains a list of colors encoded in RGB hex format.
+colors is another variable that contains a list of colors encoded in RGB hex format.
 
 0 is black
 
@@ -86,7 +85,7 @@ etc..
 ***
 
 ```
-#figuras
+#pieces
 	1 5 9 13
 	1 5 9 8
 	1 5 9 10
@@ -96,7 +95,7 @@ etc..
 	0 1 4 5
 ```
 
-tetris is played with specific shapes. They all comprise 4 blocks (tetraminoes).
+tetris is played with pieces of specific shape. They all comprise 4 square blocks (tetraminoes).
 
 The list above contains 7 blocks of 4 numbers. The first piece is:   1  5  9   13.
 
@@ -158,7 +157,7 @@ This is how each piece is encoded!
 ***
 
 ```
-#rota>
+#rotate>
 	8 4 0 0
 	9 5 1 13
 	10 6 2 0
@@ -173,11 +172,11 @@ So each piece has 4 orientations but above we encoded only one of them.
 
 We therefore need a way to calculate piece rotations.
 
-:interrobang: Challenge: look at the rota> values and try to reverse engineer how Pablo did it.
+:interrobang: Challenge: look at the rotate> values and try to reverse engineer how Pablo did it.
 
 <details>
   <summary>Spoiler warning: hint 1</summary>
-It looks like rota> defines a 4 by 4 grid..
+It looks like rotate> defines a 4 by 4 grid..
 </details>
 
 <details>
@@ -200,7 +199,7 @@ Let's take the numbered grid we showed earlier:
     </tr>
 </table>
 
-Now let's put the numbers in rota> in a similar grid:
+Now let's put the numbers in rotate> in a similar grid:
 
 <table>
     <tr>
@@ -228,7 +227,7 @@ The 4 by 4 grid encodes a mapping for each block to its rotated position..
   <summary>Spoiler warning: Solution</summary>
 The center of rotation is position 5 in the grid. Rotation is counter-clockwise.
 
-To know how a block from a piece is rotated, take its value and look up in rota> what its rotated position is:
+To know how a block from a piece is rotated, take its value and look up in rotate> what its rotated position is:
 
 <table>
     <tr>
@@ -269,7 +268,7 @@ Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 ***
 
 ```
-#suma
+#mask
 	$000 $001 $002 $003
 	$100 $101 $102 $103
 	$200 $201 $202 $203
@@ -279,30 +278,30 @@ Example, the "L" piece which is encoded as 1 5 9 10 becomes 4 5 6 2. When drawn:
 ***
 
 ```
-#jugador 0 0 0 0
+#player 0 0 0 0
 ```
 
-The current piece is encoded in the 4 values associated to jugador, each piece comprises 4 values as explained earlier.
+The current piece is encoded in the 4 values associated to the variable player, each piece comprises 4 values as explained earlier.
 
 ***
 
 ```
-#jugadors 0
-#jugadorc 0
+#playeryx 0
+#playercolor 0
 ```
 
-jugadorc contains the color of the current piece, ie one of the values in colores defined above
+playercolor contains the color of the current piece, ie one of the values in the colors list defined above
 
 ***
 
 ```
-#puntos 0
+#points 0
 ```
 
 ***
 
 ```
-#proxima 0
+#nextpiece 0
 ```
 
 defines what piece will be played after the current one
@@ -310,7 +309,7 @@ defines what piece will be played after the current one
 ***
 
 ```
-#velocidad 300
+#speed 300
 
 ```
 defines the speed at which the current piece is falling

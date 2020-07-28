@@ -484,6 +484,12 @@ This is a long-winded explanation, after some practice there is no need to proce
 
 </details>
 
+Graphically, a packed value looks like this:   $YX where Y and X are 8 bit values.
+
+the top of the stack contains Y*16.
+The value below the top of stack is X*16.
+
+The multiplication by 16 is used because each block in a piece is 16*16 pixels.
 
 ***
 

@@ -491,6 +491,8 @@ The value below the top of stack is X*16.
 
 The multiplication by 16 is used because each block in a piece is 16*16 pixels.
 
+Note also that the origin for graphics is top, left. Increasing x to the right, increasing y to the bottom.
+
 ***
 
 ```
@@ -501,6 +503,13 @@ The multiplication by 16 is used because each block in a piece is 16*16 pixels.
 	over 15 + over 15 + pline
 	over over 15 + pline
 	pline poli ;
+```
+
+
+
+***
+
+```
 
 :visit_block | ( y x -- y x )
 	a@+ 0? ( drop ; ) 'ink !

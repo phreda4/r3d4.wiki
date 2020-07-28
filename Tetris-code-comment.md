@@ -327,6 +327,165 @@ Player coordinates are 'packed' which means that (x,y) are made to fit in a sing
 
 This code consumes one packed value from the stack and produces two values on the stack one for x and one for y.
 
+Stack at the beginning of the word:
+
+<table>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+.. means that there possibly are more values below n.
+
+n is at the top of the stack. Let's execute word by word:
+
+After DUP:
+
+<table>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After $ff:
+
+<table>
+    <tr>
+      <td>$ff</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After AND:
+
+<table>
+    <tr>
+      <td>n AND $FF</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After 4:
+
+<table>
+    <tr>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>n AND $FF</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After <<:
+
+<table>
+    <tr>
+      <td>(n AND $FF) << 4</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After 50:
+
+<table>
+    <tr>
+      <td>50</td>
+    </tr>
+    <tr>
+      <td>(n AND $FF) << 4</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After +:
+
+<table>
+    <tr>
+      <td>((n AND $FF) << 4) + 50</td>
+    </tr>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+After SWAP:
+
+<table>
+    <tr>
+      <td>n</td>
+    </tr>
+    <tr>
+      <td>((n AND $FF) << 4) + 50</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+This is a long-winded explanation, after some practice there is no need to proceed this way each time.
+
+:interrobang: What is the value on the top of the stack when the rest of the word is executed?
+
+<details>
+  <summary>Spoiler warning: solution</summary>
+
+<table>
+    <tr>
+      <td>((n>>8)<<4)+100</td>
+    </tr>
+    <tr>
+      <td>((n AND $FF) << 4) + 50</td>
+    </tr>
+    <tr>
+      <td>..</td>
+    </tr>
+</table>
+
+</details>
+
+
+***
 
 ```
 

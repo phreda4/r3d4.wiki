@@ -486,10 +486,10 @@ This is a long-winded explanation, after some practice there is no need to proce
 
 Graphically, a packed value looks like this:   $YX where Y and X are 8 bit values.
 
-the top of the stack contains Y &mul; 16.
-The value below the top of stack is X &mul; 16.
+the top of the stack contains Y \* 16.
+The value below the top of stack is X \* 16.
 
-The multiplication by 16 is used because each block in a piece is 16 &mul; 16 pixels.
+The multiplication by 16 is used because each block in a piece is 16 \* 16 pixels.
 
 Note also that the origin for graphics is top, left. Increasing x to the right, increasing y to the bottom.
 
@@ -505,7 +505,7 @@ Note also that the origin for graphics is top, left. Increasing x to the right, 
 	pline poli ;
 ```
 
-
+This code draws a square on screen, its top left corner is at (x,y).
 
 ***
 

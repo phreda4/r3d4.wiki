@@ -600,6 +600,15 @@ adr becomes (adr+4) (value in adr)
 	  2 << 'colors + @ ;
 ```
 
+This is a standard pattern.
+The nthcolor word gets a number and gets the nth value in a table.
+
+2 <<         get 4*n
+'colors +    adds the start of the array to the 4*n
+@            fetches the value in the array.
+
+In other words, this gets the nth value in a 32 bits array.
+
 ***
 ```
 :draw_nextpiece_block | ( v -- )
@@ -629,7 +638,7 @@ adr becomes (adr+4) (value in adr)
 	nextpiece
 	'player
 	over 1 - 4 << 'pieces +
-	4 move | dst src cnt
+	4 move                     | dst src cnt
 	nthcolor 'playercolor !
 	5 'playeryx !
 	rand1.7 'nextpiece !
@@ -639,10 +648,12 @@ adr becomes (adr+4) (value in adr)
 ***
 ```
 :packed2gridptr | coord -- realcoord
-	dup $f and 1 - | x
+	dup $f and 1 -       | x
 	swap 8 >> 10 * +
 	2 << 'grid + ;
 ```
+
+Computes the address in the grid from packed coordinates.
 
 ***
 ```
@@ -666,6 +677,8 @@ adr becomes (adr+4) (value in adr)
 	;
 ```
 
+A piece collides with existing blocks if any block in the current piece collides.
+
 ***
 ```
 :piece_rcollision? | ( -- 0/x )
@@ -676,6 +689,9 @@ adr becomes (adr+4) (value in adr)
 	@ 2 << 'rotate> + @ translate_block block_collision? ;
 ```
 
+This word looks a lot like the one before.. it would be nice to find a factorization to capture the similarity.
+Can't think of any right now..
+
 ***
 ```
 #combo
@@ -685,6 +701,8 @@ adr becomes (adr+4) (value in adr)
 ```
 #combop 0 40 100 300 1200
 ```
+
+Points won by combination.
 
 ***
 ```
@@ -714,6 +732,9 @@ adr becomes (adr+4) (value in adr)
 :write_block | ( v -- )
 	translate_block packed2gridptr playercolor swap ! ;
 ```
+write_block writes a single block in the grid.
+It computes the grid location with the packed2gridptr word and writes
+playercolor in that location.
 
 ***
 ```
@@ -727,6 +748,11 @@ adr becomes (adr+4) (value in adr)
 	new_piece
 	;
 ```
+
+The piece is stopped by static blocks (from previous plays).
+We need to write 4 blocks by walking the piece contents.
+Once this is done we need to check if full horizontal lines have appeared.
+Then a new piece comes into play.
 
 ***
 ```
@@ -748,6 +774,9 @@ adr becomes (adr+4) (value in adr)
 	piece_rcollision? 0? ( drop ; ) drop
 	rotate_piece ;
 ```
+
+The rotate word performs the rotation.
+If there is a collision then nothing happens, otherwise the rotate_piece word is called.
 
 ***
 ```
@@ -797,9 +826,14 @@ adr becomes (adr+4) (value in adr)
 	rand1.7 'nextpiece !
 	'game onshow
 	;
+```
 
+the start words initializes variables, initializes the random number generator
+and, with onshow, calls the game word. This is the 'game loop' for the game.
+
+***
+```
 : start ;
-
 
 ```
 
